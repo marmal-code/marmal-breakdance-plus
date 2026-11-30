@@ -488,6 +488,7 @@ class GaleriePlus extends \Breakdance\Elements\Element
         ['type' => 'dropdown', 'layout' => 'vertical', 'items' => [
             ['value' => 'rucne', 'text' => 'Vybrat z knihovny médií'],
             ['value' => 'acf', 'text' => 'ACF pole (galerie)'],
+            ['value' => 'prispevek', 'text' => 'Fotky a videa příspěvku (box v editaci)'],
         ]],
         false,
         false,

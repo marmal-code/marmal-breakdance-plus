@@ -93,7 +93,10 @@ function gallery_images(array $p): array
     $source = gallery_get($p, 'content.obrazky.zdroj', 'rucne');
     $raw    = null;
 
-    if ($source === 'acf') {
+    if ($source === 'prispevek') {
+        $postId = get_the_ID() ?: get_queried_object_id();
+        $raw    = $postId ? galerie_prispevku_fotky((int) $postId) : null;
+    } elseif ($source === 'acf') {
         $field = trim((string) gallery_get($p, 'content.obrazky.acf_pole', ''));
         if ($field !== '' && function_exists('get_field')) {
             $postId = get_the_ID() ?: get_queried_object_id();
@@ -155,6 +158,13 @@ function gallery_video_urls(array $p): array
     $one  = trim((string) gallery_get($p, 'content.video.url', ''));
     if ($one !== '') {
         $urls[] = $one;
+    }
+
+    if (gallery_get($p, 'content.obrazky.zdroj', 'rucne') === 'prispevek') {
+        $postId = get_the_ID() ?: get_queried_object_id();
+        if ($postId) {
+            $urls = array_merge($urls, galerie_prispevku_videa((int) $postId));
+        }
     }
 
     $field = trim((string) gallery_get($p, 'content.video.pole', ''));
@@ -318,7 +328,7 @@ function gallery_render(array $p): string
 
     $html = $debug;
     if ($placeholder) {
-        $hint = gallery_get($p, 'content.obrazky.zdroj', 'rucne') === 'acf'
+        $hint = in_array(gallery_get($p, 'content.obrazky.zdroj', 'rucne'), ['acf', 'prispevek'], true)
             ? __('Galerie Plus: ACF pole je prázdné nebo nenalezené. Na webu se zobrazí obrázky aktuálního příspěvku (v šabloně nastavte náhledový příspěvek).', 'marmal-breakdance-plus')
             : __('Galerie Plus: vyberte obrázky v záložce Content → Obrázky.', 'marmal-breakdance-plus');
         $html .= '<p class="marmal-gallery__hint">' . esc_html($hint) . '</p>';

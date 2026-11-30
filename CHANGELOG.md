@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.25.0 – 2026-11-30
+- **Galerie Plus – box „Fotky a videa“ v editaci příspěvku** (bez ACF Pro):
+  - MarMal → Galerie příspěvků: zaškrtnou se typy obsahu (např. realizace, reference); u nich se v editaci objeví box „Fotky a videa“,
+  - fotky z knihovny médií (vícenásobný výběr), řazení přetažením, odebrání jedné nebo všech (z knihovny se nemažou), kolonka na videa (odkaz na řádek),
+  - ukládá se do `_marmal_galerie` (ID v pořadí), `_marmal_videa` a `_marmal_galerie_pocet` (fotky + videa, pro podmínky zobrazení v šabloně),
+  - v elementu nový zdroj „Fotky a videa příspěvku (box v editaci)“ – bere fotky i videa z boxu; pole „Videa z pole příspěvku“ a odkaz v nastavení prvku fungují dál.
+
 ## 0.24.0 – 2026-11-30
 - **Galerie Plus – víc videí a videa z pole příspěvku:**
   - nové pole „Videa z pole příspěvku“ – název ACF nebo vlastního pole s odkazy na videa (jeden na řádek, případně pole hodnot); každý příspěvek tak má v šabloně vlastní videa, kolik jich má,
