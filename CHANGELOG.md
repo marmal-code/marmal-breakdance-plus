@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.24.0 – 2026-11-30
+- **Galerie Plus – víc videí a videa z pole příspěvku:**
+  - nové pole „Videa z pole příspěvku“ – název ACF nebo vlastního pole s odkazy na videa (jeden na řádek, případně pole hodnot); každý příspěvek tak má v šabloně vlastní videa, kolik jich má,
+  - videa se vloží za sebou na „Pozici v galerii“ (1 = na začátek); odkaz v nastavení prvku funguje dál jako dosud,
+  - přepínač „Náhled z YouTube“ – dlaždice ukáže obrázek videa (i.ytimg.com, hqdefault) s ikonou přehrát místo barevné plochy; text dlaždice je pak nepovinný (bez textu dostane odkaz aria-label „Přehrát video N z M“); náhled i v miniaturách slideru,
+  - ikona přehrát jde podbarvit CSS proměnnými `--mg-play-bg`, `--mg-play-bg-hover` a `--mg-play-ring`,
+  - rozpoznávání YouTube odkazů i pro `youtube-nocookie.com` a `/live/`; galerie jen s videi (bez fotek) se zobrazí i návštěvníkům.
+
 ## 0.23.0 – 2026-11-27 (vydáno po Martinově testu; 0.23.0-beta1 ve větvi `sitemap-soubor`)
 
 ### 0.23.0-beta1 – 2026-11-27

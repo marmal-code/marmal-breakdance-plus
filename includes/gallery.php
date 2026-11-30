@@ -129,8 +129,12 @@ function gallery_video_embed(string $url): ?array
     if ($url === '') {
         return null;
     }
-    if (preg_match('~(?:youtube\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/)|youtu\.be/)([A-Za-z0-9_-]{6,})~', $url, $m)) {
-        return ['type' => 'iframe', 'src' => 'https://www.youtube-nocookie.com/embed/' . $m[1] . '?autoplay=1&rel=0'];
+    if (preg_match('~(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/)|youtu\.be/)([A-Za-z0-9_-]{6,})~', $url, $m)) {
+        return [
+            'type'  => 'iframe',
+            'src'   => 'https://www.youtube-nocookie.com/embed/' . $m[1] . '?autoplay=1&rel=0',
+            'thumb' => 'https://i.ytimg.com/vi/' . $m[1] . '/hqdefault.jpg',
+        ];
     }
     if (preg_match('~vimeo\.com/(?:video/)?(\d+)~', $url, $m)) {
         return ['type' => 'iframe', 'src' => 'https://player.vimeo.com/video/' . $m[1] . '?autoplay=1&dnt=1'];
@@ -139,6 +143,56 @@ function gallery_video_embed(string $url): ?array
         return ['type' => 'file', 'src' => $url];
     }
     return null;
+}
+
+/**
+ * Odkazy na videa: jedno z nastavení prvku + libovolný počet z pole příspěvku
+ * (ACF nebo vlastní pole; text s odkazem na řádek, nebo pole hodnot).
+ */
+function gallery_video_urls(array $p): array
+{
+    $urls = [];
+    $one  = trim((string) gallery_get($p, 'content.video.url', ''));
+    if ($one !== '') {
+        $urls[] = $one;
+    }
+
+    $field = trim((string) gallery_get($p, 'content.video.pole', ''));
+    if ($field !== '') {
+        $postId = get_the_ID() ?: get_queried_object_id();
+        $raw    = null;
+        if ($postId) {
+            $raw = function_exists('get_field') ? get_field($field, $postId) : null;
+            if ($raw === null || $raw === false || $raw === '') {
+                $raw = get_post_meta($postId, $field, true);
+            }
+        }
+        $flat = [];
+        gallery_collect_strings($raw, $flat);
+        foreach ($flat as $line) {
+            foreach (preg_split('~[\s,]+~', $line) as $u) {
+                if (preg_match('~^https?://~i', $u)) {
+                    $urls[] = $u;
+                }
+            }
+        }
+    }
+
+    return array_values(array_unique($urls));
+}
+
+/**
+ * Pomocník: všechny textové hodnoty (i z vnořených polí) do jednoho seznamu.
+ */
+function gallery_collect_strings($value, array &$out): void
+{
+    if (is_string($value)) {
+        $out[] = $value;
+    } elseif (is_array($value)) {
+        foreach ($value as $v) {
+            gallery_collect_strings($v, $out);
+        }
+    }
 }
 
 /**
@@ -211,17 +265,30 @@ function gallery_render(array $p): string
         $tiles[] = ['type' => 'image', 'html' => $imgHtml, 'thumb' => $thumb, 'full' => $full, 'caption' => $caption ?: $alt];
     }
 
-    // Položka: video
-    $videoUrl = trim((string) gallery_get($p, 'content.video.url', ''));
-    if ($videoUrl !== '' && ($tiles || $canEdit)) {
-        $pos   = max(1, (int) gallery_get($p, 'content.video.pozice', 6));
-        $video = [
-            'type'  => 'video',
-            'url'   => $videoUrl,
-            'embed' => gallery_video_embed($videoUrl),
-            'text'  => (string) gallery_get($p, 'content.video.text', __('Videovizualizace', 'marmal-breakdance-plus')),
-        ];
-        array_splice($tiles, min($pos - 1, count($tiles)), 0, [$video]);
+    // Položky: videa (z nastavení prvku a z pole příspěvku), vložená za sebou na zvolenou pozici
+    $videoUrls = gallery_video_urls($p);
+    if ($videoUrls) {
+        $thumbs = (bool) gallery_get($p, 'content.video.nahled', false);
+        $text   = (string) gallery_get($p, 'content.video.text', $thumbs ? '' : __('Videovizualizace', 'marmal-breakdance-plus'));
+        $videos = [];
+        $seenV  = [];
+        foreach ($videoUrls as $videoUrl) {
+            $embed = gallery_video_embed($videoUrl);
+            $key   = $embed['src'] ?? $videoUrl;
+            if (isset($seenV[$key])) {
+                continue; // stejné video zadané jiným tvarem odkazu
+            }
+            $seenV[$key] = true;
+            $videos[] = [
+                'type'  => 'video',
+                'url'   => $videoUrl,
+                'embed' => $embed,
+                'text'  => $text,
+                'thumb' => ($thumbs && !empty($embed['thumb'])) ? $embed['thumb'] : '',
+            ];
+        }
+        $pos = max(1, (int) gallery_get($p, 'content.video.pozice', 6));
+        array_splice($tiles, min($pos - 1, count($tiles)), 0, $videos);
     }
 
     $typ = gallery_get($p, 'design.rozlozeni.typ', 'mozaika') === 'slider' ? 'slider' : 'mozaika';
@@ -290,17 +357,30 @@ function gallery_item_html(array $tile, int $i, int $total, bool $lb, string $cl
     }
 
     if ($tile['type'] === 'video') {
-        $inner = '<span class="marmal-gallery__video-inner">'
+        $thumb = $tile['thumb'] ?? '';
+        $inner = ($thumb !== ''
+                ? '<img class="marmal-gallery__img marmal-gallery__video-thumb" src="' . esc_url($thumb) . '" alt="" loading="lazy" decoding="async">'
+                : '')
+            . '<span class="marmal-gallery__video-inner">'
             . '<span class="marmal-gallery__play" aria-hidden="true"><svg viewBox="0 0 48 48" width="48" height="48"><circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M19.5 15.5v17l14-8.5z" fill="currentColor"/></svg></span>'
-            . '<span class="marmal-gallery__video-text">' . esc_html($tile['text']) . '</span>'
+            . ($tile['text'] !== '' ? '<span class="marmal-gallery__video-text">' . esc_html($tile['text']) . '</span>' : '')
             . '</span>';
+        $vclass = $class . ' is-video' . ($thumb !== '' ? ' has-thumb' : '');
+        $label  = $tile['text'] !== ''
+            ? ''
+            : ' aria-label="' . esc_attr(sprintf(
+                /* translators: 1: pořadí položky, 2: počet položek */
+                __('Přehrát video %1$d z %2$d', 'marmal-breakdance-plus'),
+                $i + 1,
+                $total
+            )) . '"';
 
         if ($lb && $tile['embed']) {
-            return '<a class="' . esc_attr($class) . ' is-video" href="' . esc_url($tile['url']) . '" data-lb-item'
+            return '<a class="' . esc_attr($vclass) . '" href="' . esc_url($tile['url']) . '" data-lb-item'
                 . ' data-video="' . esc_url($tile['embed']['src']) . '" data-video-type="' . esc_attr($tile['embed']['type']) . '"'
-                . ' data-caption="' . esc_attr($tile['text']) . '"' . $attrs . '>' . $inner . '</a>';
+                . ' data-caption="' . esc_attr($tile['text']) . '"' . $label . $attrs . '>' . $inner . '</a>';
         }
-        return '<a class="' . esc_attr($class) . ' is-video" href="' . esc_url($tile['url']) . '" target="_blank" rel="noopener"' . $attrs . '>' . $inner . '</a>';
+        return '<a class="' . esc_attr($vclass) . '" href="' . esc_url($tile['url']) . '" target="_blank" rel="noopener"' . $label . $attrs . '>' . $inner . '</a>';
     }
 
     // Popisek pro efekt „Popisek zespodu“ (zobrazí ho CSS, jen když je efekt zapnutý)
@@ -367,8 +447,9 @@ function gallery_render_slider(array $p, array $tiles, bool $lb): string
             if ($tile['type'] === 'image') {
                 $inner = $tile['thumb'];
             } elseif ($tile['type'] === 'video') {
-                $inner = '<span class="marmal-slider__thumb-video" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>';
-                $label = $tile['text'];
+                $inner = (!empty($tile['thumb']) ? '<img class="marmal-slider__thumb-img" src="' . esc_url($tile['thumb']) . '" alt="" loading="lazy" decoding="async">' : '')
+                    . '<span class="marmal-slider__thumb-video' . (!empty($tile['thumb']) ? ' has-thumb' : '') . '" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>';
+                $label = $tile['text'] !== '' ? $tile['text'] : __('Video', 'marmal-breakdance-plus');
             } else {
                 $inner = '';
             }
