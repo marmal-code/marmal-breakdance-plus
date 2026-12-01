@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.25.1 – 2026-12-01
+- **Cookies – oprava lišty v náhledu pro přihlášeného správce:** WordPress styl `wp-components` (načítá ho na webu pro přihlášené např. admin lišta MonsterInsights) má pravidlo `[role="region"]{position:relative}`, které přebilo `position: fixed` lišty – lišta pak spadla pod patičku a byla uříznutá. Přidána pojistka `.marmal-ck[role]{position:fixed}`. Návštěvníků se chyba netýkala (zjištěno na eurolaton.cz).
+
 ## 0.25.0 – 2026-11-30
 - **Galerie Plus – box „Fotky a videa“ v editaci příspěvku** (bez ACF Pro):
   - MarMal → Galerie příspěvků: zaškrtnou se typy obsahu (např. realizace, reference); u nich se v editaci objeví box „Fotky a videa“,

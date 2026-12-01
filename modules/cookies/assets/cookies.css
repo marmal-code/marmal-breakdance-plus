@@ -36,6 +36,11 @@
   animation: marmal-ck-in .35s ease-out;
 }
 
+/* Pojistka: lišta má role="region" a WordPress styl wp-components (načítá ho např. admin lišta
+   MonsterInsights pro přihlášené) obsahuje [role="region"]{position:relative} se stejnou specifičností
+   a načítá se později – lišta by pak skončila pod patičkou. Vyšší specifičnost to přebije. */
+.marmal-ck[role] { position: fixed; }
+
 @keyframes marmal-ck-in {
   from { transform: translateY(14px); opacity: 0; }
 }
