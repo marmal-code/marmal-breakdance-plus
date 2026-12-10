@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.26.0-beta1 – 2026-12-10 (větev `komentare`, čeká na Martinův test)
+## 0.26.0 – 2026-12-10 (vydáno po Martinově testu; 0.26.0-beta1 ve větvi `komentare`)
 - **Nový modul Komentáře** (`komentare`, MarMal → Moduly, výchozí vypnuto; nastavení v **MarMal → Komentáře**) – náhrada pluginu Disable Comments:
   - režim **Na celém webu** (výchozí) nebo **Jen u vybraných typů obsahu** (zaškrtávátka – příspěvky, stránky, média, produkty, vlastní typy),
   - na webu: `comments_open` / `pings_open` = false, staré komentáře se nezobrazí, počet 0, prázdná šablona komentářů (téma i element, který volá `comments_template()`), bez skriptu `comment-reply`, kanál komentářů vrací 404, WooCommerce bez záložky Recenze,
