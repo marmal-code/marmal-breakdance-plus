@@ -17,6 +17,7 @@ Co web používá, se zapíná v **WP admin → MarMal → Moduly**. Autor: Mart
 | Obrázky | vypnuto | JPG a PNG se při nahrání uloží jako WebP (volitelně AVIF), zmenšené na max. 1920 px, bez EXIF/GPS. Hromadný převod používaných obrázků do WebP s přepisem odkazů v datech Breakdance (mediální objekty včetně srcset, pozadí, text, vlastní CSS), v obsahu, Rank Math a globálních volbách; záloha souborů i dat stránek, pozastavení, vrácení dávky i jednoho obrázku, úklid starých souborů po 14 dnech; `sizes="auto"` u lazy obrázků (prohlížeč stáhne velikost podle místa na stránce), přehled obrázků na pozadí v plné velikosti. Nastavení v **MarMal → Obrázky**. |
 | SEO a sdílení | vypnuto | Titulek, popisek, canonical, noindex, Open Graph a Twitter u každé stránky (box „SEO a sdílení“ s náhledem Googlu a Facebooku), výchozí hodnoty webu, automatické texty z Developerských projektů (filtr `marmal_seo_data`), obrázek 1200 × 630 pro sdílení, drobečková navigace – element **Marmal – Drobečková navigace** s kompletním nastavením vzhledu nebo `[marmal_drobecky]` + BreadcrumbList, úklid sitemap, vlastní řádky robots.txt, převod z Yoastu / Rank Mathu, vícejazyčné weby (Polylang, WPML – vlastní název webu, vzor, popisek, obrázek a „Úvod“ pro každý jazyk, og:locale:alternate), GEO – data o firmě (Organization / LocalBusiness z údajů GDPR / Patičky, otevírací doba, profily), pravidla pro AI roboty v robots.txt, IndexNow (Seznam, Bing) a volitelný llms.txt. Když běží jiný SEO plugin, nic nevypisuje. Nastavení v **MarMal → SEO**. |
 | Přesměrování | vypnuto | Přesměrování 301 / 302 / 307 a 410 (zrušeno) – jednotlivé adresy i celé sekce (`/blog/*`), cíl jako adresa, jiný web nebo stránka webu (vede vždy na její aktuální adresu), automaticky při změně adresy publikované stránky (i podstránek), hlídání chyb 404 (bez IP adres) s tlačítkem „Přesměrovat“, převod ze starého webu (adresy ze sitemapy nebo seznamu, návrh nové stránky podle názvu), import / export CSV. Nastavení v **MarMal → Přesměrování**. |
+| Komentáře | vypnuto | Náhrada pluginu Disable Comments: vypne komentáře a pingbacky na celém webu nebo u vybraných typů obsahu, skryje je na webu i v administraci a zablokuje odesílání přes formulář, REST API a XML-RPC; v režimu „všude“ vypne i avatary (Gravatar). Přehled komentářů a trvalé smazání spamu a koše. Převod z Disable Comments tlačítkem na kartě modulu. Nastavení v **MarMal → Komentáře**. |
 
 Moduly s elementy z Element Studia jsou **zamčené** (vždy zapnuté) – vypnutím by elementy zmizely ze stránek.
 
@@ -92,7 +93,7 @@ Veřejné funkce (vždy nejdřív `function_exists`):
 ## Požadavky
 
 - WordPress 6.0+, PHP 7.4+
-- Breakdance 2.8+ (pro elementy a dynamická data; moduly Efekty, Patička, Cookies, Fonty a Ochrana osobních údajů fungují i bez něj)
+- Breakdance 2.8+ (pro elementy a dynamická data; moduly Efekty, Patička, Cookies, Fonty, Ochrana osobních údajů a Komentáře fungují i bez něj)
 
 ## Instalace
 

@@ -8,7 +8,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: marmal-breakdance-plus\n"
 
-#: marmal-breakdance-plus.php:93
+#: marmal-breakdance-plus.php:94
 msgid "Plugin potřebuje aktivní Breakdance. Elementy se nenačtou (modul Efekty funguje i bez něj)."
 msgstr "The plugin requires an active Breakdance. Elements will not load (the Effects module works without it)."
 
@@ -36,7 +36,7 @@ msgstr "Fonts"
 msgid "Google Fonts z webu stáhne k sobě a návštěvníkům je posílá z vlastní domény – Google nedostane jejich IP adresu (GDPR) a stránka se načte rychleji. Fonty dál vybíráš v Breakdance jako dosud."
 msgstr "Downloads the website’s Google Fonts and serves them to visitors from your own domain – Google does not get their IP address (GDPR) and pages load faster. You keep choosing fonts in Breakdance as before."
 
-#: modules/fonty/manifest.php:29 modules/fonty/includes/admin.php:144 modules/obrazky/manifest.php:31 modules/seo/manifest.php:30 modules/gdpr/manifest.php:28 modules/cookies/manifest.php:31 modules/cookies/includes/data.php:279 modules/efekty/manifest.php:46 modules/presmerovani/manifest.php:29 modules/presmerovani/includes/admin.php:225 modules/paticka/manifest.php:32
+#: modules/fonty/manifest.php:29 modules/fonty/includes/admin.php:144 modules/obrazky/manifest.php:31 modules/komentare/manifest.php:44 modules/seo/manifest.php:30 modules/gdpr/manifest.php:28 modules/cookies/manifest.php:31 modules/cookies/includes/data.php:279 modules/efekty/manifest.php:46 modules/presmerovani/manifest.php:29 modules/presmerovani/includes/admin.php:225 modules/paticka/manifest.php:32
 msgid "Nastavení"
 msgstr "Settings"
 
@@ -165,7 +165,7 @@ msgstr "Off"
 msgid "Přednačte se jen soubor, který stránka opravdu používá (latinka; čeština z latin-ext se stáhne hned po něm). Variabilní písmo = jeden soubor pro všechny váhy."
 msgstr "Only a file the page really uses is preloaded (latin; latin-ext follows right after it). Variable font = one file for all weights."
 
-#: modules/fonty/includes/admin.php:168 modules/obrazky/includes/admin.php:227 modules/gdpr/includes/admin.php:334 modules/cookies/includes/admin.php:345 modules/paticka/includes/admin.php:289
+#: modules/fonty/includes/admin.php:168 modules/obrazky/includes/admin.php:227 modules/komentare/includes/admin.php:183 modules/gdpr/includes/admin.php:334 modules/cookies/includes/admin.php:345 modules/paticka/includes/admin.php:289
 msgid "Uložit nastavení"
 msgstr "Save settings"
 
@@ -841,6 +841,135 @@ msgstr "Full size on"
 msgid "Nahrání %1$s: převod se nepovedl, zůstal původní soubor (%2$s)."
 msgstr "Upload %1$s: conversion failed, the original file was kept (%2$s)."
 
+#: modules/komentare/manifest.php:38 modules/komentare/includes/admin.php:42 modules/komentare/includes/admin.php:42 modules/komentare/includes/admin.php:131
+msgid "Komentáře"
+msgstr "Comments"
+
+#: modules/komentare/manifest.php:39
+msgid "Vypne komentáře a pingbacky na celém webu nebo jen u vybraných typů obsahu: skryje je na webu i v administraci a zablokuje odesílání přes formulář, REST API i XML-RPC (zdroj spamu). Smazání spamu a koše jedním tlačítkem. Nahrazuje plugin Disable Comments."
+msgstr "Turns off comments and pingbacks on the whole site or only for selected content types: hides them on the site and in the admin and blocks submissions via the form, the REST API and XML-RPC (the source of spam). Deletes spam and trash with one click. Replaces the Disable Comments plugin."
+
+#: modules/komentare/includes/admin.php:84 modules/seo/includes/admin-geo.php:220 modules/seo/includes/import.php:250 modules/presmerovani/includes/admin.php:87 includes/moduly.php:243
+msgid "Nemáš oprávnění."
+msgstr "You do not have permission."
+
+#: modules/komentare/includes/admin.php:132
+msgid "Vypnuté komentáře zmizí z webu i z administrace a web je nepřijme ani přes formulář, REST API nebo XML-RPC. Existující komentáře se nemažou – po vypnutí modulu nebo změně režimu se vrátí."
+msgstr "Disabled comments disappear from the site and the admin, and the site will not accept them via the form, the REST API or XML-RPC. Existing comments are not deleted – they come back when the module is turned off or the mode is changed."
+
+#: modules/komentare/includes/admin.php:137
+#, php-format
+msgid "Hotovo: trvale smazáno %d komentářů ze spamu a koše."
+msgstr "Done: %d comments permanently deleted from spam and trash."
+
+#: modules/komentare/includes/admin.php:142
+#, php-format
+msgid "Smazáno %d komentářů, další ještě zbývají – klikni na tlačítko znovu."
+msgstr "%d comments deleted, more remain – click the button again."
+
+#: modules/komentare/includes/admin.php:145
+msgid "Nic se nesmazalo – nejdřív zaškrtni, že mazání nejde vrátit."
+msgstr "Nothing was deleted – first confirm that deleting cannot be undone."
+
+#: modules/komentare/includes/admin.php:149
+msgid "Nastavení bylo převzato z pluginu Disable Comments. Zkontroluj ho a ulož – plugin Disable Comments pak můžeš v Pluginech smazat."
+msgstr "Settings were taken over from the Disable Comments plugin. Check and save them – you can then delete Disable Comments in Plugins."
+
+#: modules/komentare/includes/admin.php:153
+msgid "Na webu běží WooCommerce: recenze produktů jsou také komentáře, takže jsou teď vypnuté. Jestli je chceš, zvol „Jen u vybraných typů obsahu“ a Produkty nezaškrtávej."
+msgstr "WooCommerce is running: product reviews are comments too, so they are now disabled. If you want them, choose “Only for selected content types” and leave Products unchecked."
+
+#: modules/komentare/includes/admin.php:160
+msgid "Vypnout komentáře"
+msgstr "Disable comments"
+
+#: modules/komentare/includes/admin.php:163
+msgid "Na celém webu"
+msgstr "On the whole site"
+
+#: modules/komentare/includes/admin.php:164
+msgid "Zmizí i menu Komentáře, Nastavení → Diskuze, widgety a počty komentářů v administraci. Vypnou se i avatary (Gravatar) – bez komentářů nejsou potřeba a jejich načítání posílá údaje mimo web."
+msgstr "The Comments menu, Settings → Discussion, widgets and comment counts in the admin disappear too. Avatars (Gravatar) are also turned off – they are not needed without comments and loading them sends data off the site."
+
+#: modules/komentare/includes/admin.php:166
+msgid "Jen u vybraných typů obsahu"
+msgstr "Only for selected content types"
+
+#: modules/komentare/includes/admin.php:169
+msgid "Žádný typ obsahu na webu komentáře nepodporuje."
+msgstr "No content type on this site supports comments."
+
+#: modules/komentare/includes/admin.php:177
+msgid "Zaškrtnuté typy komentáře nemají. U ostatních se komentáře zapínají u každé stránky v boxu Diskuze jako dosud."
+msgstr "Checked types have no comments. For the others, comments are switched per page in the Discussion box as before."
+
+#: modules/komentare/includes/admin.php:187
+msgid "Komentáře v databázi"
+msgstr "Comments in the database"
+
+#: modules/komentare/includes/admin.php:190
+msgid "Schválené"
+msgstr "Approved"
+
+#: modules/komentare/includes/admin.php:191
+msgid "Čekají na schválení"
+msgstr "Pending approval"
+
+#: modules/komentare/includes/admin.php:192
+msgid "Spam"
+msgstr "Spam"
+
+#: modules/komentare/includes/admin.php:193
+msgid "Koš"
+msgstr "Trash"
+
+#: modules/komentare/includes/admin.php:196
+msgid "Počítají se jen komentáře, pingbacky a recenze – ne poznámky k objednávkám ani záznamy jiných pluginů."
+msgstr "Only comments, pingbacks and reviews are counted – not order notes or records of other plugins."
+
+#: modules/komentare/includes/admin.php:202
+msgid "Rozumím, že smazání je trvalé a nejde vrátit."
+msgstr "I understand that deletion is permanent and cannot be undone."
+
+#: modules/komentare/includes/admin.php:205
+#, php-format
+msgid "Trvale smazat spam a koš (%d)"
+msgstr "Permanently delete spam and trash (%d)"
+
+#: modules/komentare/includes/admin.php:207
+msgid "Schválené komentáře ani komentáře čekající na schválení se nemažou."
+msgstr "Approved and pending comments are not deleted."
+
+#: modules/komentare/includes/admin.php:210
+msgid "Spam ani koš nejsou potřeba čistit."
+msgstr "Spam and trash are empty."
+
+#: modules/komentare/includes/blokovani.php:73 modules/komentare/includes/blokovani.php:130 modules/komentare/includes/blokovani.php:223
+msgid "Komentáře jsou na tomto webu vypnuté."
+msgstr "Comments are disabled on this site."
+
+#: modules/komentare/includes/data.php:132
+msgid "Média (stránky příloh)"
+msgstr "Media (attachment pages)"
+
+#: modules/komentare/includes/data.php:161
+msgid "Komentáře jsou vypnuté na celém webu."
+msgstr "Comments are disabled on the whole site."
+
+#: modules/komentare/includes/data.php:171
+#, php-format
+msgid "Komentáře jsou vypnuté u: %s."
+msgstr "Comments are disabled for: %s."
+
+#: modules/komentare/includes/data.php:172
+msgid "Komentáře nejsou vypnuté u žádného typu obsahu."
+msgstr "Comments are not disabled for any content type."
+
+#: modules/komentare/includes/data.php:177
+#, php-format
+msgid "Ve spamu a koši čeká %d komentářů ke smazání."
+msgstr "%d comments in spam and trash are waiting to be deleted."
+
 #: modules/seo/manifest.php:24 modules/seo/includes/admin.php:27 modules/seo/includes/metabox.php:23
 msgid "SEO a sdílení"
 msgstr ""
@@ -1126,10 +1255,6 @@ msgstr ""
 msgid "Např. komu firma pomáhá, ve kterém regionu působí a čím se liší."
 msgstr ""
 
-#: modules/seo/includes/admin-geo.php:220 modules/seo/includes/import.php:250 modules/presmerovani/includes/admin.php:87 includes/moduly.php:243
-msgid "Nemáš oprávnění."
-msgstr "You do not have permission."
-
 #: modules/seo/includes/admin.php:27
 msgid "SEO"
 msgstr ""
@@ -1151,7 +1276,7 @@ msgstr ""
 msgid "Vybrat obrázek"
 msgstr ""
 
-#: modules/seo/includes/admin.php:102
+#: modules/seo/includes/admin.php:102 includes/gallery-metabox.php:161 includes/gallery-metabox.php:201
 msgid "Odebrat"
 msgstr ""
 
@@ -3423,7 +3548,7 @@ msgstr "Close without consent"
 msgid "Nastavení cookies"
 msgstr "Cookie settings"
 
-#: modules/cookies/includes/frontend.php:381 includes/gallery.php:396
+#: modules/cookies/includes/frontend.php:381 includes/gallery.php:487
 msgid "Zavřít"
 msgstr "Close"
 
@@ -4501,51 +4626,100 @@ msgstr ""
 msgid "Modul Patička je vypnutý – zapni ho v MarMal → Moduly."
 msgstr "The Footer module is turned off – turn it on in MarMal → Modules."
 
-#: includes/gallery.php:222
+#: includes/gallery-metabox.php:67 includes/gallery-metabox.php:68 includes/gallery-metabox.php:100
+msgid "Galerie příspěvků"
+msgstr ""
+
+#: includes/gallery-metabox.php:101
+msgid "U zaškrtnutých typů obsahu se v editaci objeví box „Fotky a videa“. V šabloně pak v elementu Galerie Plus zvolte zdroj „Fotky a videa příspěvku“."
+msgstr ""
+
+#: includes/gallery-metabox.php:124
+msgid "Fotky a videa"
+msgstr ""
+
+#: includes/gallery-metabox.php:154
+msgid "Pořadí změníte přetažením. První fotky se zobrazí v galerii, ostatní v lightboxu („+N“)."
+msgstr ""
+
+#: includes/gallery-metabox.php:166
+msgid "Přidat fotky"
+msgstr ""
+
+#: includes/gallery-metabox.php:167
+msgid "Odebrat všechny"
+msgstr ""
+
+#: includes/gallery-metabox.php:170
+msgid "Videa"
+msgstr ""
+
+#: includes/gallery-metabox.php:172
+msgid "Odkaz na video na řádek (YouTube, Vimeo, MP4). V galerii jsou podle nastavení elementu, obvykle na začátku."
+msgstr ""
+
+#: includes/gallery-metabox.php:185
+msgid "Odebrat z galerie všechny fotky? (Z knihovny médií se nesmažou.)"
+msgstr ""
+
+#: includes/gallery-metabox.php:190
+msgid "Fotky do galerie"
+msgstr ""
+
+#: includes/gallery-metabox.php:190
+msgid "Přidat do galerie"
+msgstr ""
+
+#: includes/gallery.php:282
 msgid "Videovizualizace"
 msgstr "Video tour"
 
-#: includes/gallery.php:255
+#: includes/gallery.php:332
 msgid "Galerie Plus: ACF pole je prázdné nebo nenalezené. Na webu se zobrazí obrázky aktuálního příspěvku (v šabloně nastavte náhledový příspěvek)."
 msgstr "Galerie Plus: the ACF field is empty or was not found. The site will show the images of the current post (set a preview post in the template)."
 
-#: includes/gallery.php:256
+#: includes/gallery.php:333
 msgid "Galerie Plus: vyberte obrázky v záložce Content → Obrázky."
 msgstr "Galerie Plus: select images in Content → Obrázky."
 
-#: includes/gallery.php:314
+#: includes/gallery.php:383
+#, php-format
+msgid "Přehrát video %1$d z %2$d"
+msgstr ""
+
+#: includes/gallery.php:404
 #, php-format
 msgid "Zvětšit obrázek %1$d z %2$d"
 msgstr "Enlarge image %1$d of %2$d"
 
-#: includes/gallery.php:347 includes/gallery.php:399
+#: includes/gallery.php:437 includes/gallery.php:490
 msgid "Galerie"
 msgstr "Gallery"
 
-#: includes/gallery.php:355
+#: includes/gallery.php:445
 msgid "Předchozí fotka"
 msgstr "Previous photo"
 
-#: includes/gallery.php:356
+#: includes/gallery.php:446
 msgid "Další fotka"
 msgstr "Next photo"
 
-#: includes/gallery.php:366
+#: includes/gallery.php:456
 #, php-format
 msgid "Zobrazit fotku %1$d z %2$d"
 msgstr "Show photo %1$d of %2$d"
 
-#: includes/gallery.php:397 includes/hero.php:976
+#: includes/gallery.php:462 includes/gallery.php:491
+msgid "Video"
+msgstr "Video"
+
+#: includes/gallery.php:488 includes/hero.php:976
 msgid "Předchozí"
 msgstr "Previous"
 
-#: includes/gallery.php:398 includes/hero.php:977
+#: includes/gallery.php:489 includes/hero.php:977
 msgid "Další"
 msgstr "Next"
-
-#: includes/gallery.php:400
-msgid "Video"
-msgstr "Video"
 
 #: includes/hero.php:733
 msgid "Po–Pá"

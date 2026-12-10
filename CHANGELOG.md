@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.26.0-beta1 – 2026-12-10 (větev `komentare`, čeká na Martinův test)
+- **Nový modul Komentáře** (`komentare`, MarMal → Moduly, výchozí vypnuto; nastavení v **MarMal → Komentáře**) – náhrada pluginu Disable Comments:
+  - režim **Na celém webu** (výchozí) nebo **Jen u vybraných typů obsahu** (zaškrtávátka – příspěvky, stránky, média, produkty, vlastní typy),
+  - na webu: `comments_open` / `pings_open` = false, staré komentáře se nezobrazí, počet 0, prázdná šablona komentářů (téma i element, který volá `comments_template()`), bez skriptu `comment-reply`, kanál komentářů vrací 404, WooCommerce bez záložky Recenze,
+  - blokování na serveru: `wp-comments-post.php` (403), REST `/wp/v2/comments` (zápis vždy 403, veřejné čtení v režimu „všude“ 403, v režimu „typy“ jen komentáře povolených typů; moderátor čte dál), `rest_pre_insert_comment`, XML-RPC bez `pingback.ping`, `pingback.extensions.getPingbacks`, `wp.newComment`, `wp.editComment`, `wp.deleteComment` (režim „všude“), bez hlavičky `X-Pingback`; poznámky bloků (typ `note`, WP 6.9+), poznámky k objednávkám WooCommerce a záznamy jiných pluginů modul nechává být,
+  - vypnutým typům se odebere podpora `comments` a `trackbacks` (zmizí box Diskuze a sloupec komentářů), nové příspěvky vznikají se zavřenými komentáři,
+  - režim „všude“ v administraci: pryč menu Komentáře, Nastavení → Diskuze (adresy přesměrují na nástěnku), widget Poslední komentáře, počty komentářů na nástěnce, položka v horní liště; **avatary (Gravatar) vypnuté** – bez komentářů nejsou potřeba a každé zobrazení posílá otisk e-mailu na servery Gravataru,
+  - přehled komentářů v databázi (schválené, čekající, spam, koš) a **trvalé smazání spamu a koše** po zaškrtnutí potvrzení (po dávkách 200, max. 20 s na požadavek); schválené a čekající se nemažou,
+  - **převod z Disable Comments**: když plugin běží, karta ukáže „Převést ze starého pluginu“ – deaktivuje ho a modul převezme jeho režim (všude / vybrané typy) z option `disable_comments_options`; výjimky podle rolí a pravidel Disable Comments modul nemá,
+  - bezpečnost: nastavení přes `options.php` (`manage_options` + nonce), mazání přes `admin-post` (`manage_options` + `moderate_comments` + nonce + potvrzení), SQL jen s pevnými hodnotami / `prepare`, výstupy escapované, žádný nový REST endpoint.
+
 ## 0.25.1 – 2026-12-01
 - **Cookies – oprava lišty v náhledu pro přihlášeného správce:** WordPress styl `wp-components` (načítá ho na webu pro přihlášené např. admin lišta MonsterInsights) má pravidlo `[role="region"]{position:relative}`, které přebilo `position: fixed` lišty – lišta pak spadla pod patičku a byla uříznutá. Přidána pojistka `.marmal-ck[role]{position:fixed}`. Návštěvníků se chyba netýkala (zjištěno na eurolaton.cz).
 
