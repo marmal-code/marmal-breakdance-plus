@@ -357,7 +357,9 @@
       } else if (cl.contains('mm-linka-vlevo') || cl.contains('mm-linka-vpravo')) {
         var left = cl.contains('mm-linka-vlevo');
         var x = narrow ? (left ? M : W - M) : clampX(left ? b.l - 32 : b.r + 32);
-        if (L && Math.abs(L[0] - x) > 40) {
+        if (L && L[2] === 'bod') {
+          P.push([x, L[1]]); // z řady bodů (kroků) nejdřív vodorovně ven, ať linka nejde přes text pod nimi
+        } else if (L && Math.abs(L[0] - x) > 40) {
           var my = L[1] + Math.max(20, (b.t - L[1]) / 2);
           if (my > b.t - 4) my = b.t - 4;
           P.push([L[0], my]); P.push([x, my]);

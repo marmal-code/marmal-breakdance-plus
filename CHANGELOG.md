@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.27.2 – 2026-12-12
+- **Efekty – putující linka:** za řadou bodů (`mm-linka-bod`, např. čísla kroků) vede linka k dalšímu bodu vlevo / vpravo nejdřív vodorovně ven – už nejde přes text pod nimi.
+
 ## 0.27.1 – 2026-12-12
 - **Efekty – odkrývání při scrollu už neblokuje efekty po najetí myší:** po doběhnutí animace dostane prvek třídu `mm-hotovo` a pravidla odkrývání (`mm-fade-…`, `mm-stagger`) přestanou platit. Dřív konečný stav `transform: none` přebil vlastní transformace prvku – karty v mřížce s `mm-stagger` se po najetí nenadzvedly ani nenaklonily.
 
