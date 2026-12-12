@@ -7,10 +7,29 @@
 }
 
 .mm-card-tilt {
-  transform: perspective(900px) rotateX(var(--mm-rx, 0deg)) rotateY(var(--mm-ry, 0deg));
+  transform: perspective(900px) rotateX(var(--mm-rx, 0deg)) rotateY(var(--mm-ry, 0deg)) scale(var(--mm-ts, 1));
   transition: transform .25s ease-out;
   will-change: transform;
 }
+/* Náklon i u karet, které se objevují při scrollu (mm-stagger na rodiči, mm-fade-… na kartě). */
+.mm-js .mm-stagger.mm-in > .mm-card-tilt,
+.mm-js .mm-card-tilt.mm-in {
+  transform: perspective(900px) rotateX(var(--mm-rx, 0deg)) rotateY(var(--mm-ry, 0deg)) scale(var(--mm-ts, 1));
+  transition: transform .25s ease-out, opacity var(--mm-reveal-dur) var(--mm-ease) var(--mm-delay, 0s);
+}
+
+/* Automatické přepínání záložek: kontejner .mm-autoplay s přepínači a popisky (JS).
+   Pruh .mm-autoplay-cas v popisku se plní, než přijde další záložka. */
+.mm-autoplay-cas {
+  display: block;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.mm-autoplay.mm-hraje .mm-akt .mm-autoplay-cas {
+  animation: mm-autoplay-cas var(--mm-autoplay, 5s) linear forwards;
+}
+.mm-autoplay.mm-pauza .mm-akt .mm-autoplay-cas { animation-play-state: paused; }
+@keyframes mm-autoplay-cas { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 .mm-card-spotlight { position: relative; isolation: isolate; overflow: hidden; }
 .mm-card-spotlight::before {

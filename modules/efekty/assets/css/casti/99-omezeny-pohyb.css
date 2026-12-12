@@ -26,4 +26,6 @@
     animation: none !important;
   }
   .mm-card-tilt, .mm-btn-magnetic, .mm-img-parallax img { transform: none !important; }
+  .mm-linka-svg { display: none !important; }
+  .mm-autoplay-cas { animation: none !important; }
 }

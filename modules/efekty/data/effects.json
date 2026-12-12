@@ -169,7 +169,7 @@
    "cls": "mm-card-tilt",
    "cat": "karty",
    "name": "3D náklon",
-   "desc": "Karta se naklání podle polohy kurzoru.",
+   "desc": "Karta se naklání podle polohy kurzoru a lehce se přiblíží. Síla: atribut data-mm-naklon (výchozí 10). Funguje i s mm-stagger na rodiči.",
    "demo": "card",
    "js": true
   },
@@ -878,6 +878,31 @@
    "name": "Šikmé proužky",
    "desc": "Jemné šikmé proužky. Hodí se na patičky a oddělovací pásy.",
    "demo": "bg"
+  },
+  {
+   "cls": "mm-podpis",
+   "cat": "text",
+   "name": "Psaný podpis",
+   "desc": "SVG podpis (nebo jiná kresba z čar) se při doscrollování postupně dokreslí, jako by ho někdo psal. Dej na prvek se SVG. Rychlost: atribut data-mm-rychlost (1 = výchozí, 2 = dvakrát rychleji).",
+   "demo": "podpis",
+   "js": true,
+   "replay": true
+  },
+  {
+   "cls": "mm-autoplay",
+   "cat": "karty",
+   "name": "Záložky se samy střídají",
+   "desc": "Kontejner se záložkami z přepínačů (input radio + label). Každých 5 s se vybere další (atribut data-mm-interval v ms), najetím myší se zastaví, kliknutím na záložku se střídání vypne. Pruh .mm-autoplay-cas v popisku ukazuje odpočet.",
+   "demo": "zalozky",
+   "js": true
+  },
+  {
+   "cls": "mm-linka-start",
+   "cat": "hero",
+   "name": "Putující linka",
+   "desc": "Linka, která se při scrollu kreslí napříč stránkou a vede okem obsahem. Body v pořadí na stránce: mm-linka-start (začátek), mm-linka-vlevo / mm-linka-vpravo (projde podél prvku mimo text), mm-linka-skrz (projde za kartou nebo obrázkem), mm-linka-bod (projde středem, např. číslem kroku), mm-linka-cil (konec, např. podpis). Barvy: --mm-linka-barva a --mm-linka-tecka.",
+   "demo": "box",
+   "js": true
   }
  ]
 }

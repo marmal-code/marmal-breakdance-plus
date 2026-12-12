@@ -85,3 +85,39 @@
 
 .mm-hero-curve { clip-path: ellipse(130% 100% at 50% 0%); }
 .mm-hero-slant { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6vw), 0 100%); }
+
+/* Putující linka napříč stránkou (JS). Body: .mm-linka-start, -vlevo, -vpravo, -skrz, -bod, -cil.
+   Barvy: --mm-linka-barva (čára), --mm-linka-tecka (hlava). */
+.mm-linka-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+.mm-linka-cesta {
+  fill: none;
+  stroke: var(--mm-linka-barva, var(--mm-accent));
+  stroke-opacity: .7;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mm-linka-tecka { fill: var(--mm-linka-tecka, var(--mm-accent)); stroke: #fff; stroke-width: 2; }
+.mm-linka-kruh {
+  fill: none;
+  stroke: var(--mm-linka-tecka, var(--mm-accent));
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mm-linka-puls 2.4s ease-out infinite;
+}
+.mm-linka-hlava { transition: opacity .4s ease; }
+.mm-linka-konec .mm-linka-hlava { opacity: 0; }
+.mm-linka-skrz, .mm-linka-bod { position: relative; z-index: 2; }
+@keyframes mm-linka-puls {
+  0%   { transform: scale(.6); opacity: .7; }
+  100% { transform: scale(1.6); opacity: 0; }
+}

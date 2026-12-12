@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.27.0 – 2026-12-12
+- **Efekty – nové interaktivní efekty** (z nového webu marmal.cz, použitelné na jakémkoli webu):
+  - **Psaný podpis** `mm-podpis` (kategorie Text a nadpisy) – SVG podpis nebo kresba z čar se po doscrollování postupně dokreslí tah po tahu, vyplněné části (tečky) se objeví na konci; rychlost atributem `data-mm-rychlost`,
+  - **Putující linka** (kategorie Hero a sekce) – linka se při scrollu kreslí napříč stránkou a vede okem obsahem; body se vyznačí třídami v pořadí na stránce: `mm-linka-start`, `mm-linka-vlevo`, `mm-linka-vpravo` (podél prvku mimo text), `mm-linka-skrz` (za kartou / obrázkem), `mm-linka-bod` (středem, např. číslo kroku), `mm-linka-cil` (konec, např. podpis; bod lze posunout atributy `data-mm-linka-x` / `-y` v poměru 0–1); na mobilu jde podél okrajů; barvy `--mm-linka-barva` a `--mm-linka-tecka`; přepočítá se při změně velikosti a načtení písem,
+  - **Záložky se samy střídají** `mm-autoplay` (kategorie Karty a sloupce) – kontejner s přepínači (`input radio` + `label for`) přepíná po `data-mm-interval` ms (výchozí 5000), při najetí myší / fokusu a mimo obrazovku čeká, kliknutím na záložku se střídání vypne; pruh `.mm-autoplay-cas` v popisku ukazuje odpočet,
+  - **3D náklon** `mm-card-tilt` – při najetí se karta lehce přiblíží, síla atributem `data-mm-naklon` (výchozí 10); oprava: náklon funguje i u karet, které se objevují s `mm-stagger` na rodiči nebo s `mm-fade-…` (dřív je přebil konečný stav animace),
+  - vše respektuje „omezit pohyb“ a v editoru Breakdance se nespouští; galerie efektů má ukázky podpisu a záložek.
+
 ## 0.26.0 – 2026-12-10 (vydáno po Martinově testu; 0.26.0-beta1 ve větvi `komentare`)
 - **Nový modul Komentáře** (`komentare`, MarMal → Moduly, výchozí vypnuto; nastavení v **MarMal → Komentáře**) – náhrada pluginu Disable Comments:
   - režim **Na celém webu** (výchozí) nebo **Jen u vybraných typů obsahu** (zaškrtávátka – příspěvky, stránky, média, produkty, vlastní typy),

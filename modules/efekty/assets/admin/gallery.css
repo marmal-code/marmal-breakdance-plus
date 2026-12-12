@@ -329,3 +329,11 @@
   .mm-g-filters { top: 0; }
   .mm-g-grid { grid-template-columns: 1fr; }
 }
+
+/* Ukázka: psaný podpis a střídající se záložky */
+.mm-d-podpis { color: #2563eb; }
+.mm-d-zalozky { display: flex; gap: 6px; }
+.mm-d-zalozky input { position: absolute; opacity: 0; pointer-events: none; }
+.mm-d-zalozky label { position: relative; padding: 10px 14px 14px; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 13px; cursor: pointer; background: #fff; }
+.mm-d-zalozky label.mm-akt { border-color: #2563eb; color: #2563eb; }
+.mm-d-zalozky .mm-autoplay-cas { position: absolute; left: 10px; right: 10px; bottom: 6px; height: 2px; border-radius: 2px; background: #2563eb; }

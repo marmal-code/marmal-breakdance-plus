@@ -67,6 +67,14 @@
         return '<span class="mm-d-icon ' + c + '">' + svg(e.icon) + '</span>';
       case 'live':
         return '<span class="mm-d-live ' + c + '">Volné termíny na listopad</span>';
+      case 'podpis':
+        return '<div class="mm-d-podpis ' + c + '"><svg viewBox="0 0 320 90" width="240" height="68" aria-hidden="true"><path d="M10 70 C 30 10, 50 10, 60 60 S 90 20, 110 55 S 150 75, 170 40 S 210 20, 225 60 S 270 70, 310 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="300" cy="72" r="4" fill="currentColor"/></svg></div>';
+      case 'zalozky':
+        var n = 'mm-d-z' + Math.random().toString(36).slice(2, 7);
+        return '<div class="mm-d-zalozky ' + c + '" data-mm-interval="2500">' +
+          [1, 2, 3].map(function (i) { return '<input type="radio" name="' + n + '" id="' + n + i + '"' + (i === 1 ? ' checked' : '') + '>'; }).join('') +
+          [1, 2, 3].map(function (i) { return '<label for="' + n + i + '">Záložka ' + i + '<span class="mm-autoplay-cas"></span></label>'; }).join('') +
+          '</div>';
       case 'group':
         return '<div class="mm-d-card ' + c + '"><span class="mm-d-icon mm-d-icon--sm mm-icon-circle">' + svg('bolt') + '</span><h4>Rychlé weby</h4><p>Najeď kamkoliv na kartu.</p></div>';
       default:

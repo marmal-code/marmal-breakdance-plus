@@ -9,7 +9,7 @@ Co web používá, se zapíná v **WP admin → MarMal → Moduly**. Autor: Mart
 |---|---|---|
 | Galerie Plus | vždy zapnuto | Breakdance element: mozaika (20 vzorů), slider s miniaturami, efekty po najetí, video, ACF galerie, vlastní lightbox. CSS/JS jen na stránkách s galerií. |
 | superHERO | vždy zapnuto | Breakdance element pro úvodní sekci: 5 rozložení, pozadí (barva, přechod, živý přechod, fotka, video, slider), tlačítka s efekty, důvěra (hodnocení, zákazníci, loga), otevírací doba, výhody / čísla, masky obrázků, dividery, typografie každého prvku, dynamická data. JS jen na stránkách s elementem. |
-| Efekty | podle webu | Knihovna CSS efektů (třídy `mm-…`, 89 efektů v 10 kategoriích), galerie s náhledy, barvy z Global Settings Breakdance. Nahrazuje plugin MarMal Effects. Na web se načítají jen zapnuté kategorie. |
+| Efekty | podle webu | Knihovna CSS efektů (třídy `mm-…`, 92 efektů v 10 kategoriích), galerie s náhledy, barvy z Global Settings Breakdance. Nahrazuje plugin MarMal Effects. Na web se načítají jen zapnuté kategorie. |
 | Patička | zapnuto | Copyright s rokem spuštění webu (© 2019–2026), podpis autora „Web vytvořil Martin Malý – marmal.cz“ (UTM, nofollow mimo úvodní stránku), údaje o podnikateli podle § 435 OZ, odkazy na ochranu osobních údajů a nastavení cookies. Nastavení v **MarMal → Patička**, výstup shortcody a dynamickými daty (MarMal → Patička). |
 | Cookies | vypnuto | Vlastní cookie lišta podle pravidel ÚOOÚ místo CookieYes: souhlas předem, „Odmítnout vše“ v první vrstvě, okno nastavení po kategoriích, Google Consent Mode v2 + GA4, blokování skriptů a náhledy videí/map do souhlasu, autodetekce služeb, seznam cookies `[marmal_cookies_seznam]`, záznam souhlasů. Nastavení v **MarMal → Cookies**. |
 | Ochrana osobních údajů | vypnuto | Stránka Zásady ochrany osobních údajů podle čl. 13 GDPR: údaje o správci (Patička je přebírá odsud), účely zaškrtávátky, zpracovatelé, práva, ÚOOÚ; chybějící údaje žlutě „[DOPLŇTE]“; koncept → zveřejnění na adrese dosavadní stránky zásad. Nastavení v **MarMal → Ochrana os. údajů**. |
@@ -36,6 +36,7 @@ Dokud starý plugin běží, modul se nenačte (jinak by se funkce deklarovaly d
 - Po každé úpravě spusť `python3 tools/efekty_casti.py` – rozdělí CSS na kategorie do `assets/css/casti/`.
 - Nový efekt přidej i do `modules/efekty/data/effects.json` (galerie v adminu).
 - Nová kategorie = nová sekce v CSS + doplnit `SEKCE` v `tools/efekty_casti.py` a `mm_effects_kategorie()` v `modules/efekty/modul.php`.
+- Efekty s JS (náklon, psaný podpis `mm-podpis`, putující linka `mm-linka-…`, střídání záložek `mm-autoplay`) jsou v `modules/efekty/assets/js/mm-effects.js`; v editoru Breakdance a při „omezit pohyb“ se nespouštějí.
 - Třídy `mm-…`, funkce `mm_effects_…` a option `mm_effects_settings` se **nepřejmenovávají** (jsou v obsahu stránek a nastavení webů).
 
 ## superHERO – úpravy
