@@ -12,8 +12,8 @@
   will-change: transform;
 }
 /* Náklon i u karet, které se objevují při scrollu (mm-stagger na rodiči, mm-fade-… na kartě). */
-.mm-js .mm-stagger.mm-in > .mm-card-tilt,
-.mm-js .mm-card-tilt.mm-in {
+.mm-js .mm-stagger.mm-in:not(.mm-hotovo) > .mm-card-tilt,
+.mm-js .mm-card-tilt.mm-in:not(.mm-hotovo) {
   transform: perspective(900px) rotateX(var(--mm-rx, 0deg)) rotateY(var(--mm-ry, 0deg)) scale(var(--mm-ts, 1));
   transition: transform .25s ease-out, opacity var(--mm-reveal-dur) var(--mm-ease) var(--mm-delay, 0s);
 }

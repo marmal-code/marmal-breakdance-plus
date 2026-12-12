@@ -83,8 +83,27 @@
     }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
   }
 
+  function msVar(el, name, fallback) {
+    var v = (getComputedStyle(el).getPropertyValue(name) || '').trim();
+    if (!v) return fallback;
+    var n = parseFloat(v);
+    if (isNaN(n)) return fallback;
+    return /ms$/.test(v) ? n : n * 1000;
+  }
+
+  /* Po doběhnutí odkrývací animace přidá .mm-hotovo – skryté a „odkryté“ stavy pak
+     přestanou platit a prvek se vrátí ke svým vlastním transformacím (hover, náklon). */
+  function finish(el) {
+    var dur = msVar(el, '--mm-reveal-dur', 800);
+    var delay = msVar(el, '--mm-delay', 0);
+    if (el.classList.contains('mm-stagger')) delay += el.children.length * 90;
+    clearTimeout(el._mmHotovo);
+    el._mmHotovo = setTimeout(function () { el.classList.add('mm-hotovo'); }, dur + delay + 150);
+  }
+
   function show(el) {
     el.classList.add('mm-in');
+    finish(el);
     if (el.classList.contains('mm-counter')) runCounter(el);
     if (el.classList.contains('mm-podpis')) playSignature(el);
   }
@@ -198,7 +217,8 @@
   function replay(el) {
     var targets = el.matches(REVEAL) ? [el] : Array.prototype.slice.call(el.querySelectorAll(REVEAL));
     targets.forEach(function (t) {
-      t.classList.remove('mm-in');
+      t.classList.remove('mm-in', 'mm-hotovo');
+      clearTimeout(t._mmHotovo);
       if (t.classList.contains('mm-podpis') && !reduced) prepareSignature(t);
       if (t.classList.contains('mm-counter') && t.hasAttribute('data-mm-final')) t.textContent = '0';
     });

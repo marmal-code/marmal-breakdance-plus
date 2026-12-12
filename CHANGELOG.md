@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.27.1 – 2026-12-12
+- **Efekty – odkrývání při scrollu už neblokuje efekty po najetí myší:** po doběhnutí animace dostane prvek třídu `mm-hotovo` a pravidla odkrývání (`mm-fade-…`, `mm-stagger`) přestanou platit. Dřív konečný stav `transform: none` přebil vlastní transformace prvku – karty v mřížce s `mm-stagger` se po najetí nenadzvedly ani nenaklonily.
+
 ## 0.27.0 – 2026-12-12
 - **Efekty – nové interaktivní efekty** (z nového webu marmal.cz, použitelné na jakémkoli webu):
   - **Psaný podpis** `mm-podpis` (kategorie Text a nadpisy) – SVG podpis nebo kresba z čar se po doscrollování postupně dokreslí tah po tahu, vyplněné části (tečky) se objeví na konci; rychlost atributem `data-mm-rychlost`,

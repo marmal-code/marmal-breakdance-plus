@@ -1,29 +1,31 @@
 /* Generováno nástrojem tools/efekty_casti.py z mm-effects.css – neupravovat ručně. */
 /* ============ 1. ANIMACE PŘI SCROLLU ============
    Skryté stavy platí jen když běží JS (html.mm-js) a nikdy v editoru Breakdance. */
-.mm-js :is(.mm-fade-up, .mm-fade-in, .mm-fade-left, .mm-fade-right, .mm-zoom-in, .mm-blur-in),
-.mm-js .mm-stagger > * {
+.mm-js :is(.mm-fade-up, .mm-fade-in, .mm-fade-left, .mm-fade-right, .mm-zoom-in, .mm-blur-in):not(.mm-hotovo),
+.mm-js .mm-stagger:not(.mm-hotovo) > * {
   opacity: 0;
   transition:
     opacity var(--mm-reveal-dur) var(--mm-ease) var(--mm-delay, 0s),
     transform var(--mm-reveal-dur) var(--mm-ease) var(--mm-delay, 0s),
     filter var(--mm-reveal-dur) var(--mm-ease) var(--mm-delay, 0s);
 }
-.mm-js .mm-fade-up    { transform: translate3d(0, var(--mm-distance), 0); }
-.mm-js .mm-fade-left  { transform: translate3d(calc(var(--mm-distance) * -1.5), 0, 0); }
-.mm-js .mm-fade-right { transform: translate3d(calc(var(--mm-distance) * 1.5), 0, 0); }
-.mm-js .mm-zoom-in    { transform: scale(.9); }
-.mm-js .mm-blur-in    { filter: blur(12px); transform: scale(1.03); }
-.mm-js .mm-stagger > * {
+.mm-js .mm-fade-up:not(.mm-hotovo)    { transform: translate3d(0, var(--mm-distance), 0); }
+.mm-js .mm-fade-left:not(.mm-hotovo)  { transform: translate3d(calc(var(--mm-distance) * -1.5), 0, 0); }
+.mm-js .mm-fade-right:not(.mm-hotovo) { transform: translate3d(calc(var(--mm-distance) * 1.5), 0, 0); }
+.mm-js .mm-zoom-in:not(.mm-hotovo)    { transform: scale(.9); }
+.mm-js .mm-blur-in:not(.mm-hotovo)    { filter: blur(12px); transform: scale(1.03); }
+.mm-js .mm-stagger:not(.mm-hotovo) > * {
   transform: translate3d(0, calc(var(--mm-distance) * .7), 0);
   --mm-delay: calc(var(--mm-i, 0) * 90ms);
 }
-.mm-js :is(.mm-fade-up, .mm-fade-in, .mm-fade-left, .mm-fade-right, .mm-zoom-in, .mm-blur-in).mm-in,
-.mm-js .mm-stagger.mm-in > * {
+.mm-js :is(.mm-fade-up, .mm-fade-in, .mm-fade-left, .mm-fade-right, .mm-zoom-in, .mm-blur-in).mm-in:not(.mm-hotovo),
+.mm-js .mm-stagger.mm-in:not(.mm-hotovo) > * {
   opacity: 1;
   transform: none;
   filter: none;
 }
+/* Po doběhnutí animace dostane prvek .mm-hotovo a výš uvedená pravidla přestanou platit –
+   prvek i jeho děti se vrátí ke svým vlastním transformacím (najetí myší, náklon…). */
 .mm-delay-1 { --mm-delay: .1s; }
 .mm-delay-2 { --mm-delay: .2s; }
 .mm-delay-3 { --mm-delay: .3s; }
