@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.3 – 2026-12-12
+- **Efekty – putující linka na mobilu** vede po okrajích stránky: strany mění jen v mezerách nad prvky, za kartami (`mm-linka-skrz`) projde šikmo schovaná, do čísel kroků (`mm-linka-bod`) vjede z boku a vyjede na druhou stranu – nejde přes text.
+- Linka se přepočítá i ve chvíli, kdy prvek doběhne animaci odkrývání (do té doby je posunutý o `--mm-distance` a linka by ho míjela špatně).
+
 ## 0.27.2 – 2026-12-12
 - **Efekty – putující linka:** za řadou bodů (`mm-linka-bod`, např. čísla kroků) vede linka k dalšímu bodu vlevo / vpravo nejdřív vodorovně ven – už nejde přes text pod nimi.
 

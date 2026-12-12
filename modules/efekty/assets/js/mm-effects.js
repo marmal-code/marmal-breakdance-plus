@@ -98,7 +98,7 @@
     var delay = msVar(el, '--mm-delay', 0);
     if (el.classList.contains('mm-stagger')) delay += el.children.length * 90;
     clearTimeout(el._mmHotovo);
-    el._mmHotovo = setTimeout(function () { el.classList.add('mm-hotovo'); }, dur + delay + 150);
+    el._mmHotovo = setTimeout(function () { el.classList.add('mm-hotovo'); if (linkaLater) linkaLater(); }, dur + delay + 150);
   }
 
   function show(el) {
@@ -334,6 +334,7 @@
      --mm-linka-barva, --mm-linka-tecka. */
   var LINKA = '.mm-linka-start,.mm-linka-vlevo,.mm-linka-vpravo,.mm-linka-skrz,.mm-linka-bod,.mm-linka-cil';
   var linka = null;
+  var linkaLater = null; // přepočet linky, když se prvek dokončí odkrývání (do té doby je posunutý)
 
   function linkaPoints() {
     var els = Array.prototype.slice.call(doc.querySelectorAll(LINKA)).filter(function (el) {
@@ -349,9 +350,33 @@
     }
     function clampX(x) { return Math.max(M, Math.min(W - M, x)); }
     function last() { return P[P.length - 1]; }
+    function edge(side) { return side === 'L' ? M : W - M; }
+    function sideOf(x) { return x < W / 2 ? 'L' : 'R'; }
     els.forEach(function (el, idx) {
       var b = box(el), cl = el.classList, L = last();
       if (b.w === 0 && b.h === 0) return;
+      if (narrow) {
+        // Mobil: linka vede po okrajích stránky, napříč jen za kartami a čísly kroků.
+        var cur = L ? sideOf(L[0]) : 'R', other = cur === 'L' ? 'R' : 'L';
+        if (cl.contains('mm-linka-start')) {
+          P.push([edge('R'), b.t]); P.push([edge('R'), b.b + 10]);
+        } else if (cl.contains('mm-linka-vlevo') || cl.contains('mm-linka-vpravo')) {
+          var sd = cl.contains('mm-linka-vlevo') ? 'L' : 'R';
+          if (L && sd !== cur) { P.push([edge(cur), b.t - 10]); P.push([edge(sd), b.t - 10]); }
+          P.push([edge(sd), b.t]); P.push([edge(sd), b.b + 6]);
+        } else if (cl.contains('mm-linka-skrz')) {
+          var dyn = Math.min(70, b.h * 0.3);
+          P.push([edge(cur), b.t + dyn]); P.push([edge(other), b.b - dyn]);
+        } else if (cl.contains('mm-linka-bod')) {
+          P.push([edge(cur), b.cy]); P.push([b.cx, b.cy, 'bod']); P.push([edge(other), b.cy]);
+        } else if (cl.contains('mm-linka-cil')) {
+          var fxn = parseFloat(el.getAttribute('data-mm-linka-x')), fyn = parseFloat(el.getAttribute('data-mm-linka-y'));
+          var txn = b.l + b.w * (isNaN(fxn) ? 0.02 : fxn), tyn = b.t + b.h * (isNaN(fyn) ? 0.77 : fyn);
+          var ex = edge(cur);
+          P.push([ex, b.b + 40]); P.push([txn, b.b + 40]); P.push([txn, tyn]);
+        }
+        return;
+      }
       if (cl.contains('mm-linka-start')) {
         P.push([b.cx, b.b + 10]);
       } else if (cl.contains('mm-linka-vlevo') || cl.contains('mm-linka-vpravo')) {
@@ -458,6 +483,7 @@
     }
     var t = null;
     function later() { clearTimeout(t); t = setTimeout(measure, 120); }
+    linkaLater = later;
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', later, { passive: true });
     window.addEventListener('load', measure);
