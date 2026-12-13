@@ -105,7 +105,11 @@
     el.classList.add('mm-in');
     finish(el);
     if (el.classList.contains('mm-counter')) runCounter(el);
-    if (el.classList.contains('mm-podpis')) playSignature(el);
+    if (el.classList.contains('mm-podpis')) {
+      // Podpis, ke kterému vede putující linka, se začne psát až ve chvíli, kdy k němu linka dojede.
+      if (el.classList.contains('mm-linka-cil') && linka && linka.total > 0) el._mmCeka = true;
+      else playSignature(el);
+    }
   }
 
   /* ---------- Psaný podpis (.mm-podpis na SVG nebo na prvku se SVG uvnitř) ----------
@@ -464,6 +468,15 @@
       var pt = pointAt(linka.cur);
       g.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ')');
       svg.classList.toggle('mm-linka-konec', linka.cur >= linka.total - 12);
+      if (linka.total > 0 && linka.cur >= linka.total - 3) {
+        doc.querySelectorAll('.mm-podpis.mm-linka-cil').forEach(function (el) {
+          if (el._mmHotovo2) return;
+          el._mmHotovo2 = true;
+          el._mmCeka = false;
+          el.classList.add('mm-in');
+          playSignature(el);
+        });
+      }
     }
     function update() {
       var smp = linka.samples; if (!smp.length) return;

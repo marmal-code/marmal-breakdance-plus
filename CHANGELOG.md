@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.27.4 – 2026-12-13
+- **Efekty – psaný podpis a putující linka:** podpis s třídou `mm-linka-cil` (konec linky) se začne psát až ve chvíli, kdy k němu linka dojede – dřív se dopsal hned po doscrollování a linka přijela až po něm.
+
 ## 0.27.3 – 2026-12-12
 - **Efekty – putující linka na mobilu** vede po okrajích stránky: strany mění jen v mezerách nad prvky, za kartami (`mm-linka-skrz`) projde šikmo schovaná, do čísel kroků (`mm-linka-bod`) vjede z boku a vyjede na druhou stranu – nejde přes text.
 - Linka se přepočítá i ve chvíli, kdy prvek doběhne animaci odkrývání (do té doby je posunutý o `--mm-distance` a linka by ho míjela špatně).
